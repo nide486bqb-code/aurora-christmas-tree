@@ -1,4 +1,6 @@
 公众号图片资源/
+视频/
+*.mp4
 *.tmp
 .DS_Store
 Thumbs.db
