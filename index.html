@@ -7,10 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>极光圣诞 · Aurora Christmas | 问川GIS</title>
-  <!-- Festive Christmas Calligraphic Webfonts (Non-blocking with China-friendly mirror) -->
-  <link rel="preconnect" href="https://fonts.loli.net" crossorigin />
-  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Mountains+of+Christmas:wght@700&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Mountains+of+Christmas:wght@700&display=swap" media="print" onload="this.media='all'" />
   <style>
     :root {
       --bg-deep: #030914;
@@ -65,56 +61,6 @@
       display: block;
       width: 100% !important;
       height: 100% !important;
-    }
-
-    /* Sparkler Calligraphy Overlay Canvas */
-    #sparkler-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 6;
-      pointer-events: none;
-    }
-
-    .wish-textarea {
-      width: 100%;
-      min-height: 82px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(4, 10, 20, 0.68);
-      color: var(--text-primary);
-      font-size: 14px;
-      line-height: 1.55;
-      resize: none;
-      outline: none;
-      font-family: inherit;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-    .wish-textarea:focus {
-      border-color: var(--gold-main);
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-    .chip-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .chip-btn:hover, .chip-btn.active {
-      border-color: var(--gold-main);
-      background: rgba(232, 195, 110, 0.16);
-      color: var(--gold-light);
     }
 
     /* Loading Overlay */
@@ -1329,9 +1275,6 @@
   <!-- WebGL 3D Canvas -->
   <div id="webgl-container" aria-label="3D 极光圣诞树交互场景"></div>
 
-  <!-- Sparkler Calligraphy Overlay -->
-  <canvas id="sparkler-canvas" aria-hidden="true"></canvas>
-
   <!-- Loading Overlay -->
   <div id="loader-screen">
     <div class="loader-star">
@@ -1384,13 +1327,6 @@
 
     <!-- Right-Center Vertical Dock -->
     <nav class="right-dock hud-interactive" aria-label="功能菜单">
-      <button class="dock-btn" id="btn-open-wish" title="祝福词 · 仙女棒艺术字">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 4l5 5L8 21l-5 1 1-5L15 4z"/>
-          <path d="M4 4l1.2 2.4L7.6 7.6 5.2 8.8 4 11.2 2.8 8.8.4 7.6l2.4-1.2L4 4z" fill="currentColor" stroke="none"/>
-        </svg>
-        <span>祝福</span>
-      </button>
       <button class="dock-btn" id="btn-open-settings" title="圣诞布置">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
           <line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.2" fill="#09111e"/>
@@ -1462,40 +1398,6 @@
 
   <!-- Backdrop -->
   <div class="panel-backdrop" id="panel-backdrop"></div>
-
-  <!-- Drawer 0: 祝福 (Sparkler Calligraphy Wish) -->
-  <aside class="side-drawer" id="drawer-wish" aria-label="祝福词">
-    <div class="drawer-header">
-      <div class="drawer-title">✨ 仙女棒祝福</div>
-      <button class="close-btn" data-close-panels aria-label="关闭">✕</button>
-    </div>
-    <div class="drawer-body">
-      <div class="form-section">
-        <div class="section-heading">写下祝福词（默认英文，支持中英换行）</div>
-        <textarea class="wish-textarea" id="input-wish-text" maxlength="56" placeholder="Write your Christmas wish..."></textarea>
-        <div class="chip-row" id="wish-presets">
-          <button class="chip-btn" data-wish="Merry Christmas&#10;&amp; Happy New Year">Merry Christmas</button>
-          <button class="chip-btn" data-wish="Peace, Joy&#10;&amp; Warm Wishes">Peace &amp; Joy</button>
-          <button class="chip-btn" data-wish="May Your Days&#10;Be Merry &amp; Bright">Merry &amp; Bright</button>
-          <button class="chip-btn" data-wish="Silent Night,&#10;Starry Light">Silent Night</button>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <div class="section-heading">圣诞主题艺术字体</div>
-        <div class="chip-row" id="wish-font-chips">
-          <button class="chip-btn active" data-font="script">圣诞花体</button>
-          <button class="chip-btn" data-font="festive">童话圣诞</button>
-          <button class="chip-btn" data-font="royal">鎏金圣诗</button>
-        </div>
-      </div>
-
-      <div class="action-row">
-        <button class="primary-btn" id="btn-play-wish">✨ 点燃仙女棒播放</button>
-        <button class="ghost-btn" id="btn-stop-wish" style="flex:0.45">停止</button>
-      </div>
-    </div>
-  </aside>
 
   <!-- Drawer 1: 布置 (Minimal Settings) -->
   <aside class="side-drawer" id="drawer-settings" aria-label="布置">
@@ -1591,14 +1493,14 @@
           <span class="guide-emoji">🖐️</span>
           <div>
             <h4>手势控制</h4>
-            <p>🖐️ 张掌绽放 · ✊ 握拳凝聚 · 👌 捏合看照片 · ✌️ 切换照片 · ☝️ 食指点燃仙女棒祝福</p>
+            <p>🖐️ 张掌绽放 · ✊ 握拳凝聚 · 👌 捏合看照片 · ✌️ 切换照片</p>
           </div>
         </div>
         <div class="guide-item">
-          <span class="guide-emoji">✨</span>
+          <span class="guide-emoji">🖼️</span>
           <div>
-            <h4>祝福与相册</h4>
-            <p>点右侧「祝福」写下祝福词播放仙女棒艺术字；点「相册」上传照片悬浮展示</p>
+            <h4>上传照片</h4>
+            <p>点右侧「相册」上传，照片将悬浮在 3D 金框中</p>
           </div>
         </div>
       </div>
@@ -1740,14 +1642,12 @@
       bloomStrength: 0.36,
       rotSpeed: 1.0,
       snowSpeed: 1.0,
-      melodyIndex: 0,
-      wishText: 'Merry Christmas\n& Happy New Year',
-      wishFont: 'script'
+      melodyIndex: 0
     };
 
     function loadSettings() {
       try {
-        const raw = localStorage.getItem('wenchuan_aurora_xmas_v5');
+        const raw = localStorage.getItem('wenchuan_aurora_xmas_v6');
         return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
       } catch {
         return { ...DEFAULT_SETTINGS };
@@ -1755,7 +1655,7 @@
     }
     function saveSettings(cfg) {
       try {
-        localStorage.setItem('wenchuan_aurora_xmas_v5', JSON.stringify(cfg));
+        localStorage.setItem('wenchuan_aurora_xmas_v6', JSON.stringify(cfg));
       } catch {}
     }
 
@@ -2164,699 +2064,6 @@
     }
 
     /* =========================================================================
-     * Photorealistic Sparkler Calligraphy Wish Engine
-     * Real Two-Stage Branching Iron-Powder Sparks + Wispy Smoke + Christmas Fonts
-     * ========================================================================= */
-    class SparklerWishEngine {
-      constructor(canvas) {
-        this.canvas = canvas;
-        this.ctx = canvas.getContext('2d');
-        this.sparks = [];       // Primary high-velocity molten iron streaks
-        this.subSparks = [];    // Stage-2 mid-air branching dendrite bursts (铁花分叉)
-        this.flashes = [];      // Tiny brief pinpoint detonation flashes
-        this.smokes = [];       // Faint translucent rising smoke wisps
-        this.embers = [];       // Gentle lingering golden dust motes
-        this.state = 'idle';    // idle | writing | hold | dissolve
-        this.timer = 0;
-        this.writeDuration = 4.0;
-        this.holdDuration = 4.6;
-        this.dissolveDuration = 1.6;
-        this.text = '';
-        this.fontKey = 'script';
-        this.lines = [];
-        this.lineMetrics = [];
-        this.offCanvas = document.createElement('canvas');
-        this.offCtx = this.offCanvas.getContext('2d');
-        this.hotCanvas = document.createElement('canvas'); // Bright freshly-ignited layer
-        this.hotCtx = this.hotCanvas.getContext('2d');
-        this.revealCanvas = document.createElement('canvas'); // Soft feathered light-painting mask
-        this.revealCtx = this.revealCanvas.getContext('2d');
-        this.resize();
-        window.addEventListener('resize', () => this.resize());
-      }
-
-      resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        this.w = window.innerWidth;
-        this.h = window.innerHeight;
-        this.dpr = dpr;
-        this.canvas.width = Math.round(this.w * dpr);
-        this.canvas.height = Math.round(this.h * dpr);
-        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (this.state !== 'idle' && this.text) {
-          this.prepareTextLayout(this.text, this.fontKey);
-        }
-      }
-
-      getFontCSS(fontKey, sizePx) {
-        if (fontKey === 'festive') {
-          return `700 ${sizePx}px "Mountains of Christmas", "Palatino Linotype", "STKaiti", "KaiTi", Georgia, cursive`;
-        }
-        if (fontKey === 'royal') {
-          return `700 ${Math.round(sizePx * 0.84)}px "Cinzel Decorative", "Playfair Display", "Songti SC", "Times New Roman", serif`;
-        }
-        // Default 'script' — Iconic Christmas Luxury Calligraphy ("Great Vibes")
-        return `400 ${Math.round(sizePx * 1.24)}px "Great Vibes", "Snell Roundhand", "Brush Script MT", "STXingkai", "STKaiti", cursive`;
-      }
-
-      prepareTextLayout(rawText, fontKey) {
-        this.text = (rawText || 'Merry Christmas\n& Happy New Year').trim();
-        this.fontKey = fontKey || 'script';
-
-        const maxLineChars = this.w < 540 ? 18 : 26;
-        const rawLines = this.text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-        const lines = [];
-        for (const rl of rawLines) {
-          if (rl.length <= maxLineChars) {
-            lines.push(rl);
-          } else {
-            // Word-aware wrap for English, character wrap for CJK
-            if (/\s/.test(rl)) {
-              const words = rl.split(/\s+/);
-              let cur = '';
-              for (const w of words) {
-                if (cur && (cur + ' ' + w).length > maxLineChars) {
-                  lines.push(cur);
-                  cur = w;
-                } else {
-                  cur = cur ? cur + ' ' + w : w;
-                }
-              }
-              if (cur) lines.push(cur);
-            } else {
-              for (let i = 0; i < rl.length; i += Math.min(10, maxLineChars)) {
-                lines.push(rl.slice(i, i + Math.min(10, maxLineChars)));
-              }
-            }
-          }
-        }
-        this.lines = lines.slice(0, 3);
-        if (!this.lines.length) this.lines = ['Merry Christmas'];
-
-        const ow = Math.max(1, Math.round(this.w));
-        const oh = Math.max(1, Math.round(this.h));
-        this.offCanvas.width = ow;  this.offCanvas.height = oh;
-        this.hotCanvas.width = ow;  this.hotCanvas.height = oh;
-        this.revealCanvas.width = ow; this.revealCanvas.height = oh;
-
-        const octx = this.offCtx;
-        const hctx = this.hotCtx;
-
-        // Auto-fit font size accurately by measuring widest line
-        let fontSize = this.w < 540 ? 44 : 68;
-        const maxAllowedW = ow * (this.w < 540 ? 0.88 : 0.72);
-        while (fontSize > 24) {
-          octx.font = this.getFontCSS(this.fontKey, fontSize);
-          const widest = Math.max(...this.lines.map(l => octx.measureText(l).width));
-          if (widest <= maxAllowedW) break;
-          fontSize -= 2;
-        }
-        this.fontSize = fontSize;
-        const lineHeight = fontSize * (this.fontKey === 'script' ? 1.68 : 1.52);
-
-        octx.font = this.getFontCSS(this.fontKey, this.fontSize);
-        octx.textAlign = 'center';
-        octx.textBaseline = 'middle';
-
-        const centerX = ow * 0.5;
-        const centerY = this.w < 540 ? oh * 0.30 : oh * 0.33;
-        const totalH = (this.lines.length - 1) * lineHeight;
-
-        this.lineMetrics = [];
-        let totalWidth = 0;
-
-        for (let li = 0; li < this.lines.length; li++) {
-          const str = this.lines[li];
-          const ly = centerY - totalH * 0.5 + li * lineHeight;
-          const met = octx.measureText(str);
-          const tw = Math.min(ow * 0.90, Math.max(48, met.width + 24));
-          const left = centerX - tw * 0.5;
-          const right = centerX + tw * 0.5;
-
-          // Sample real glyph stroke Y centroids along X for realistic handwriting motion
-          octx.clearRect(0, 0, ow, oh);
-          octx.fillStyle = '#ffffff';
-          octx.fillText(str, centerX, ly, ow * 0.90);
-
-          const sampleTop = Math.max(0, Math.floor(ly - this.fontSize * 0.85));
-          const sampleBot = Math.min(oh - 1, Math.ceil(ly + this.fontSize * 0.85));
-          const sampleH = Math.max(1, sampleBot - sampleTop);
-          const sampleLeft = Math.max(0, Math.floor(left));
-          const sampleW = Math.max(1, Math.min(ow - sampleLeft, Math.ceil(tw)));
-          const imgData = octx.getImageData(sampleLeft, sampleTop, sampleW, sampleH).data;
-
-          const centroids = [];
-          const stepX = 3;
-          let lastY = ly;
-          for (let x = 0; x < sampleW; x += stepX) {
-            let sumY = 0, cnt = 0;
-            for (let y = 0; y < sampleH; y += 2) {
-              if (imgData[(y * sampleW + x) * 4 + 3] > 70) {
-                sumY += (sampleTop + y);
-                cnt++;
-              }
-            }
-            if (cnt > 0) {
-              lastY = lastY * 0.32 + (sumY / cnt) * 0.68;
-            } else {
-              lastY = lastY * 0.88 + ly * 0.12;
-            }
-            centroids.push(lastY);
-          }
-
-          this.lineMetrics.push({ str, ly, left, right, tw, stepX, centroids });
-          totalWidth += tw;
-        }
-
-        // Render settled antique Christmas-gold foil typography onto offCanvas
-        octx.clearRect(0, 0, ow, oh);
-        octx.font = this.getFontCSS(this.fontKey, this.fontSize);
-        octx.textAlign = 'center';
-        octx.textBaseline = 'middle';
-
-        // Render hot white-gold freshly-ignited layer onto hotCanvas
-        hctx.clearRect(0, 0, ow, oh);
-        hctx.font = this.getFontCSS(this.fontKey, this.fontSize);
-        hctx.textAlign = 'center';
-        hctx.textBaseline = 'middle';
-
-        for (const lm of this.lineMetrics) {
-          // Soft dark velvet drop shadow for crisp readability over tree & aurora
-          octx.save();
-          octx.shadowColor = 'rgba(2, 7, 16, 0.86)';
-          octx.shadowBlur = 18;
-          octx.shadowOffsetY = 4;
-          octx.strokeStyle = 'rgba(22, 14, 5, 0.48)';
-          octx.lineWidth = Math.max(2.0, this.fontSize * 0.042);
-          octx.lineJoin = 'round';
-          octx.strokeText(lm.str, centerX, lm.ly, ow * 0.90);
-          octx.restore();
-
-          // Refined antique gold-foil gradient
-          const grad = octx.createLinearGradient(centerX, lm.ly - this.fontSize * 0.55, centerX, lm.ly + this.fontSize * 0.55);
-          grad.addColorStop(0.0, '#fff7dc');
-          grad.addColorStop(0.36, '#f2cf78');
-          grad.addColorStop(0.72, '#c88d32');
-          grad.addColorStop(1.0, '#fae29e');
-
-          octx.save();
-          octx.shadowColor = 'rgba(248, 196, 94, 0.45)';
-          octx.shadowBlur = 12;
-          octx.fillStyle = grad;
-          octx.fillText(lm.str, centerX, lm.ly, ow * 0.90);
-          octx.restore();
-
-          // Hot incandescent stroke ignition layer (briefly glows behind sparkler tip!)
-          hctx.save();
-          hctx.shadowColor = 'rgba(255, 224, 130, 0.85)';
-          hctx.shadowBlur = 16;
-          hctx.fillStyle = '#fff9e6';
-          hctx.fillText(lm.str, centerX, lm.ly, ow * 0.90);
-          hctx.restore();
-        }
-
-        let acc = 0;
-        for (const lm of this.lineMetrics) {
-          lm.startFrac = acc / Math.max(1, totalWidth);
-          acc += lm.tw;
-          lm.endFrac = acc / Math.max(1, totalWidth);
-        }
-        this.writeDuration = Math.max(3.0, Math.min(5.8, totalWidth / 195));
-      }
-
-      async play(text, fontKey) {
-        const chosenFont = fontKey || 'script';
-        // Ensure holiday webfont is ready (non-blocking 450ms race cap)
-        if (document.fonts && document.fonts.load) {
-          try {
-            await Promise.race([
-              document.fonts.load(this.getFontCSS(chosenFont, 48)),
-              new Promise(res => setTimeout(res, 450))
-            ]);
-          } catch {}
-        }
-        this.prepareTextLayout(text, chosenFont);
-        this.state = 'writing';
-        this.timer = 0;
-      }
-
-      stop() {
-        this.state = 'idle';
-        this.timer = 0;
-      }
-
-      isPlaying() {
-        return this.state !== 'idle';
-      }
-
-      /* Emit realistic chaotic iron-powder sparkler shower + wisps of smoke */
-      emitSparklerBurn(x, y, intensity = 1.0) {
-        // Chaotic combustion rate fluctuation (real sparklers crackle & surge organically!)
-        const surge = 0.72 + Math.random() * 0.95;
-        const primaryCount = Math.round((18 + Math.random() * 12) * intensity * surge);
-
-        for (let i = 0; i < primaryCount; i++) {
-          if (this.sparks.length > 680) break;
-          const ang = Math.random() * Math.PI * 2;
-          // Wide speed variance: short fast core needles + long sweeping iron arcs
-          const isLongJet = Math.random() < 0.36;
-          const spd = (isLongJet ? (240 + Math.random() * 240) : (95 + Math.random() * 170)) * intensity;
-          const maxLife = isLongJet ? (0.24 + Math.random() * 0.36) : (0.10 + Math.random() * 0.20);
-          this.sparks.push({
-            x: x + (Math.random() - 0.5) * 2.5,
-            y: y + (Math.random() - 0.5) * 2.5,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 16 * intensity,
-            drag: isLongJet ? (2.6 + Math.random() * 1.4) : (4.8 + Math.random() * 2.2),
-            life: 0,
-            maxLife,
-            width: isLongJet ? (0.65 + Math.random() * 0.6) : (0.45 + Math.random() * 0.45),
-            willDetonate: isLongJet && Math.random() < 0.44, // Stage-2 iron micro-burst!
-            detonateAt: 0.42 + Math.random() * 0.36,
-            detonated: false,
-            seed: Math.random() * 10
-          });
-        }
-
-        // Faint translucent rising smoke wisp (makes sparkler look genuinely photographic!)
-        if (Math.random() < 0.35 * intensity && this.smokes.length < 48) {
-          this.smokes.push({
-            x: x + (Math.random() - 0.5) * 5,
-            y: y - 3,
-            vx: (Math.random() - 0.5) * 14,
-            vy: -18 - Math.random() * 22,
-            r: 5 + Math.random() * 5,
-            life: 0,
-            maxLife: 0.9 + Math.random() * 0.9,
-            alpha: 0.045 + Math.random() * 0.035
-          });
-        }
-      }
-
-      /* Stage-2 Mid-Air Branching Iron Dendrite Explosion (真实铁花二次爆裂分叉) */
-      spawnIronDendrite(x, y, parentVx, parentVy) {
-        if (this.flashes.length < 40) {
-          this.flashes.push({ x, y, life: 0, maxLife: 0.055, r: 2.2 + Math.random() * 1.8 });
-        }
-        const branches = 4 + Math.floor(Math.random() * 4);
-        const baseAng = Math.random() * Math.PI * 2;
-        for (let b = 0; b < branches; b++) {
-          if (this.subSparks.length > 420) break;
-          const ang = baseAng + (b / branches) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
-          const spd = 60 + Math.random() * 135;
-          this.subSparks.push({
-            x, y,
-            vx: parentVx * 0.22 + Math.cos(ang) * spd,
-            vy: parentVy * 0.22 + Math.sin(ang) * spd,
-            life: 0,
-            maxLife: 0.065 + Math.random() * 0.095,
-            width: 0.45 + Math.random() * 0.4
-          });
-        }
-      }
-
-      emitLiveSpark(normX, normY) {
-        const sx = normX * this.w;
-        const sy = normY * this.h;
-        this.liveTip = { x: sx, y: sy, ttl: 0.14 };
-        this.emitSparklerBurn(sx, sy, 0.82);
-      }
-
-      /* Draw Photorealistic Molten Burning Point (Zero cartoon pinwheel!) */
-      drawBurningCore(ctx, x, y, alpha = 1) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-
-        // Subtle dark charred iron wire tip + tiny cherry-red slag collar (barely hinted, realistic night look)
-        const wireGrad = ctx.createLinearGradient(x, y, x + 28, y + 40);
-        wireGrad.addColorStop(0.0, 'rgba(255, 130, 48, 0.72)');
-        wireGrad.addColorStop(0.16, 'rgba(165, 52, 18, 0.42)');
-        wireGrad.addColorStop(0.35, 'rgba(55, 48, 42, 0.26)');
-        wireGrad.addColorStop(1.0, 'rgba(30, 26, 24, 0)');
-        ctx.strokeStyle = wireGrad;
-        ctx.lineWidth = 1.35;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(x + 1, y + 1.5);
-        ctx.lineTo(x + 28, y + 40);
-        ctx.stroke();
-
-        // Multi-layer organic flickering incandescent combustion core
-        ctx.globalCompositeOperation = 'lighter';
-        const jx = (Math.random() - 0.5) * 1.4;
-        const jy = (Math.random() - 0.5) * 1.4;
-        const cx = x + jx, cy = y + jy;
-        const flicker = 0.84 + Math.random() * 0.34;
-
-        // Soft warm atmospheric scatter
-        const outerR = 34 * flicker;
-        const outer = ctx.createRadialGradient(cx, cy, 0, cx, cy, outerR);
-        outer.addColorStop(0.0, 'rgba(255, 252, 238, 0.85)');
-        outer.addColorStop(0.16, 'rgba(255, 212, 118, 0.42)');
-        outer.addColorStop(0.48, 'rgba(235, 138, 44, 0.12)');
-        outer.addColorStop(1.0, 'rgba(220, 100, 25, 0)');
-        ctx.fillStyle = outer;
-        ctx.beginPath();
-        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Blazing pinpoint molten core
-        const coreR = 3.2 * flicker;
-        ctx.fillStyle = 'rgba(255, 254, 248, 0.96)';
-        ctx.beginPath();
-        ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Micro razor-thin asymmetric combustion spikes (organic, randomized every frame, NOT a spinning wheel!)
-        const spikes = 7 + Math.floor(Math.random() * 5);
-        ctx.lineCap = 'round';
-        for (let i = 0; i < spikes; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const len = 5 + Math.random() * 14 * flicker;
-          ctx.strokeStyle = `rgba(255, ${225 + Math.floor(Math.random() * 30)}, ${150 + Math.floor(Math.random() * 80)}, ${(0.35 + Math.random() * 0.45).toFixed(2)})`;
-          ctx.lineWidth = 0.5 + Math.random() * 0.55;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      update(dt, elapsed) {
-        const ctx = this.ctx;
-        ctx.clearRect(0, 0, this.w, this.h);
-
-        let tipX = null, tipY = null;
-
-        if (this.state === 'writing') {
-          this.timer += dt;
-          const progress = Math.min(1, this.timer / this.writeDuration);
-
-          // Soft feathered light-painting reveal (organic ignition, no harsh rectangular wipe!)
-          const rctx = this.revealCtx;
-          rctx.clearRect(0, 0, this.w, this.h);
-
-          for (let li = 0; li < this.lineMetrics.length; li++) {
-            const lm = this.lineMetrics[li];
-            if (progress <= lm.startFrac) continue;
-            const localP = Math.min(1, (progress - lm.startFrac) / Math.max(0.001, lm.endFrac - lm.startFrac));
-            const curX = lm.left + lm.tw * localP;
-            // Exact non-overlapping vertical midpoint band so Line 1 never leaks onto Line 2!
-            const bandTop = li === 0 ? 0 : (this.lineMetrics[li - 1].ly + lm.ly) * 0.5;
-            const bandBot = li === this.lineMetrics.length - 1 ? this.h : (lm.ly + this.lineMetrics[li + 1].ly) * 0.5;
-            const bandH = Math.max(1, bandBot - bandTop);
-
-            if (localP >= 1) {
-              rctx.fillStyle = '#ffffff';
-              rctx.fillRect(0, bandTop, this.w, bandH);
-            } else {
-              // Feathered leading edge right behind the sparkler tip!
-              const feather = 28;
-              const mg = rctx.createLinearGradient(curX - feather, 0, curX + 8, 0);
-              mg.addColorStop(0, 'rgba(255,255,255,1)');
-              mg.addColorStop(0.7, 'rgba(255,255,255,0.65)');
-              mg.addColorStop(1, 'rgba(255,255,255,0)');
-              rctx.fillStyle = mg;
-              rctx.fillRect(0, bandTop, curX + 10, bandH);
-
-              const cIdx = Math.min(lm.centroids.length - 1, Math.floor((localP * lm.tw) / lm.stepX));
-              const strokeY = (lm.centroids[cIdx] ?? lm.ly) + Math.sin(elapsed * 26) * 3.8;
-              tipX = curX;
-              tipY = strokeY;
-            }
-          }
-
-          // Composite settled gold calligraphy through the feathered reveal mask
-          rctx.globalCompositeOperation = 'source-in';
-          rctx.drawImage(this.offCanvas, 0, 0);
-          rctx.globalCompositeOperation = 'source-over';
-          ctx.drawImage(this.revealCanvas, 0, 0);
-
-          // Brief hot incandescent afterglow strictly near the freshly written strokes!
-          if (tipX !== null) {
-            ctx.save();
-            ctx.globalCompositeOperation = 'lighter';
-            ctx.beginPath();
-            ctx.arc(tipX - 8, tipY, Math.max(36, this.fontSize * 0.72), 0, Math.PI * 2);
-            ctx.clip();
-            ctx.globalAlpha = 0.55;
-            ctx.drawImage(this.hotCanvas, 0, 0);
-            ctx.restore();
-
-            this.emitSparklerBurn(tipX, tipY, 1.0);
-            if (Math.random() < 0.55) {
-              this.embers.push({
-                x: tipX + (Math.random() - 0.5) * 14,
-                y: tipY + (Math.random() - 0.5) * 14,
-                vx: (Math.random() - 0.5) * 9,
-                vy: -7 - Math.random() * 14,
-                life: 0,
-                maxLife: 1.1 + Math.random() * 1.2,
-                r: 0.9 + Math.random() * 1.3
-              });
-            }
-          }
-
-          if (progress >= 1) {
-            this.state = 'hold';
-            this.timer = 0;
-          }
-        } else if (this.state === 'hold') {
-          this.timer += dt;
-          const floatY = Math.sin(elapsed * 1.35) * 3.2;
-
-          ctx.save();
-          ctx.translate(0, floatY);
-          ctx.drawImage(this.offCanvas, 0, 0);
-
-          // Subtle silk gold-foil shimmer sweep
-          const shimmerX = ((this.timer * 0.36) % 1.5 - 0.25) * this.w;
-          ctx.globalCompositeOperation = 'source-atop';
-          const shGrad = ctx.createLinearGradient(shimmerX - 85, 0, shimmerX + 85, 55);
-          shGrad.addColorStop(0, 'rgba(255,255,255,0)');
-          shGrad.addColorStop(0.5, 'rgba(255,250,228,0.34)');
-          shGrad.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = shGrad;
-          ctx.fillRect(0, 0, this.w, this.h);
-          ctx.restore();
-
-          if (Math.random() < 0.35 && this.lineMetrics.length) {
-            const lm = this.lineMetrics[Math.floor(Math.random() * this.lineMetrics.length)];
-            this.embers.push({
-              x: lm.left + Math.random() * lm.tw,
-              y: lm.ly + (Math.random() - 0.5) * this.fontSize * 0.55,
-              vx: (Math.random() - 0.5) * 10,
-              vy: -9 - Math.random() * 16,
-              life: 0,
-              maxLife: 1.3 + Math.random() * 1.3,
-              r: 0.9 + Math.random() * 1.3
-            });
-          }
-
-          if (this.timer >= this.holdDuration) {
-            this.state = 'dissolve';
-            this.timer = 0;
-            for (const lm of this.lineMetrics) {
-              for (let k = 0; k < 24; k++) {
-                this.embers.push({
-                  x: lm.left + Math.random() * lm.tw,
-                  y: lm.ly + (Math.random() - 0.5) * this.fontSize * 0.6,
-                  vx: (Math.random() - 0.5) * 20,
-                  vy: -14 - Math.random() * 28,
-                  life: 0,
-                  maxLife: 1.2 + Math.random() * 1.3,
-                  r: 1.0 + Math.random() * 1.6
-                });
-              }
-            }
-          }
-        } else if (this.state === 'dissolve') {
-          this.timer += dt;
-          const p = Math.min(1, this.timer / this.dissolveDuration);
-          ctx.save();
-          ctx.globalAlpha = Math.pow(1 - p, 1.65);
-          ctx.translate(0, -p * 16);
-          ctx.drawImage(this.offCanvas, 0, 0);
-          ctx.restore();
-          if (p >= 1) {
-            this.state = 'idle';
-            this.timer = 0;
-          }
-        }
-
-        // 1. Draw faint translucent rising smoke wisps (behind sparks)
-        if (this.smokes.length) {
-          ctx.save();
-          for (let i = this.smokes.length - 1; i >= 0; i--) {
-            const sm = this.smokes[i];
-            sm.life += dt;
-            if (sm.life >= sm.maxLife) {
-              this.smokes.splice(i, 1);
-              continue;
-            }
-            const age = sm.life / sm.maxLife;
-            sm.x += (sm.vx + Math.sin(elapsed * 2.2 + i) * 7) * dt;
-            sm.y += sm.vy * dt;
-            const curR = sm.r * (1 + age * 2.6);
-            const a = sm.alpha * Math.sin(age * Math.PI);
-            const sg = ctx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, curR);
-            sg.addColorStop(0, `rgba(215, 220, 232, ${a.toFixed(4)})`);
-            sg.addColorStop(1, 'rgba(180, 190, 210, 0)');
-            ctx.fillStyle = sg;
-            ctx.beginPath();
-            ctx.arc(sm.x, sm.y, curR, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        // 2. Draw molten burning tip (writing head or live gesture fingertip)
-        if (tipX !== null) {
-          this.drawBurningCore(ctx, tipX, tipY, 1.0);
-        }
-        if (this.liveTip && this.liveTip.ttl > 0) {
-          this.liveTip.ttl -= dt;
-          this.drawBurningCore(ctx, this.liveTip.x, this.liveTip.y, Math.min(1, this.liveTip.ttl * 8));
-        }
-
-        // 3. Update & draw Stage-1 tapered high-velocity molten iron streaks
-        if (this.sparks.length) {
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          ctx.lineCap = 'round';
-          for (let i = this.sparks.length - 1; i >= 0; i--) {
-            const s = this.sparks[i];
-            s.life += dt;
-            if (s.life >= s.maxLife) {
-              this.sparks.splice(i, 1);
-              continue;
-            }
-            const age = s.life / s.maxLife;
-            const prevX = s.x, prevY = s.y;
-            const damp = Math.exp(-s.drag * dt);
-            s.vx *= damp;
-            s.vy = s.vy * damp + 300 * dt;
-            // Subtle aerodynamic flutter
-            s.vx += Math.sin(elapsed * 32 + s.seed) * 18 * dt;
-            s.x += s.vx * dt;
-            s.y += s.vy * dt;
-
-            // Trigger authentic Stage-2 mid-air iron dendrite burst!
-            if (s.willDetonate && !s.detonated && age >= s.detonateAt) {
-              s.detonated = true;
-              this.spawnIronDendrite(s.x, s.y, s.vx, s.vy);
-              this.sparks.splice(i, 1);
-              continue;
-            }
-
-            // Motion-blur elongated tail back along velocity vector
-            const tailX = s.x - (s.x - prevX) * 2.2;
-            const tailY = s.y - (s.y - prevY) * 2.2;
-
-            // Blackbody cooling curve: white-hot -> champagne gold -> amber -> deep ember
-            let r = 255, g = 250, b = 228;
-            if (age > 0.18 && age <= 0.55) {
-              const k = (age - 0.18) / 0.37;
-              g = Math.round(250 - k * 62);
-              b = Math.round(228 - k * 148);
-            } else if (age > 0.55) {
-              const k = (age - 0.55) / 0.45;
-              r = Math.round(255 - k * 48);
-              g = Math.round(188 - k * 116);
-              b = Math.round(80 - k * 58);
-            }
-            const headAlpha = Math.pow(1 - age, 0.75) * 0.92;
-            const sg = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
-            sg.addColorStop(0, `rgba(${r},${Math.max(40, g - 55)},${Math.max(10, b - 40)},0)`);
-            sg.addColorStop(1, `rgba(${r},${g},${b},${headAlpha.toFixed(3)})`);
-
-            ctx.strokeStyle = sg;
-            ctx.lineWidth = s.width * (1 - age * 0.35);
-            ctx.beginPath();
-            ctx.moveTo(tailX, tailY);
-            ctx.lineTo(s.x, s.y);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-
-        // 4. Update & draw Stage-2 razor-fine mid-air branching dendrite bursts (铁花星爆)
-        if (this.subSparks.length || this.flashes.length) {
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          ctx.lineCap = 'round';
-
-          for (let i = this.flashes.length - 1; i >= 0; i--) {
-            const f = this.flashes[i];
-            f.life += dt;
-            if (f.life >= f.maxLife) {
-              this.flashes.splice(i, 1);
-              continue;
-            }
-            const a = (1 - f.life / f.maxLife) * 0.88;
-            ctx.fillStyle = `rgba(255, 250, 230, ${a.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r * (1 - f.life / f.maxLife * 0.4), 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          for (let i = this.subSparks.length - 1; i >= 0; i--) {
-            const ss = this.subSparks[i];
-            ss.life += dt;
-            if (ss.life >= ss.maxLife) {
-              this.subSparks.splice(i, 1);
-              continue;
-            }
-            const age = ss.life / ss.maxLife;
-            const prevX = ss.x, prevY = ss.y;
-            const damp = Math.exp(-7.5 * dt);
-            ss.vx *= damp;
-            ss.vy = ss.vy * damp + 140 * dt;
-            ss.x += ss.vx * dt;
-            ss.y += ss.vy * dt;
-
-            const tailX = ss.x - (ss.x - prevX) * 2.4;
-            const tailY = ss.y - (ss.y - prevY) * 2.4;
-            const a = (1 - age) * 0.92;
-            const gCol = Math.round(245 - age * 75);
-            const bCol = Math.round(215 - age * 165);
-            ctx.strokeStyle = `rgba(255,${gCol},${bCol},${a.toFixed(3)})`;
-            ctx.lineWidth = ss.width;
-            ctx.beginPath();
-            ctx.moveTo(tailX, tailY);
-            ctx.lineTo(ss.x, ss.y);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-
-        // 5. Gentle upward-drifting golden dust embers
-        if (this.embers.length) {
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          for (let i = this.embers.length - 1; i >= 0; i--) {
-            const e = this.embers[i];
-            e.life += dt;
-            if (e.life >= e.maxLife) {
-              this.embers.splice(i, 1);
-              continue;
-            }
-            const age = e.life / e.maxLife;
-            e.x += (e.vx + Math.sin(elapsed * 2.2 + i) * 5) * dt;
-            e.y += e.vy * dt;
-            const alpha = Math.sin(age * Math.PI) * 0.58;
-            ctx.fillStyle = `rgba(255, 232, 165, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(e.x, e.y, e.r * (1 - age * 0.4), 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-      }
-    }
-
-    /* =========================================================================
      * Main 3D Aurora Christmas Engine
      * ========================================================================= */
     const AURORA_THEMES = {
@@ -2901,8 +2108,6 @@
         this.lastGestureName = '';
         this.gestureStableCount = 0;
         this.lastVictorySwitchAt = 0;
-        this.lastWishTriggerAt = 0;
-        this.sparkler = new SparklerWishEngine(document.getElementById('sparkler-canvas'));
 
         this.clock = null;
         this.elapsed = 0;
@@ -4647,8 +3852,6 @@
           gesture = 'pinch';
         } else if (extIndex && extMiddle && !extRing && !extPinky) {
           gesture = 'victory';
-        } else if (extIndex && !extMiddle && !extRing && !extPinky && pinchNorm >= 0.34) {
-          gesture = 'point';
         } else if (extendedCount >= 4) {
           gesture = 'open';
         } else if (extendedCount <= 1) {
@@ -4659,7 +3862,7 @@
         const palmX = 1.0 - lm[9].x; // 0 left .. 1 right
         const palmY = lm[9].y;
         const rotDelta = (palmX - 0.5) * 0.085;
-        if (gesture !== 'point' && Math.abs(palmX - 0.5) > 0.09) {
+        if (Math.abs(palmX - 0.5) > 0.09) {
           this.targetTheta -= rotDelta;
         }
         const desiredPhi = 1.08 + palmY * 0.44;
@@ -4700,16 +3903,6 @@
               this.lastVictorySwitchAt = now;
               const nextIdx = this.focusedPhotoIdx >= 0 ? this.focusedPhotoIdx + 1 : 0;
               this.focusPhoto(nextIdx);
-            }
-          } else if (gesture === 'point') {
-            labelEl.textContent = '☝️ 仙女棒 · 点燃祝福艺术字';
-            // Emit live interactive sparkler embers from user's index fingertip!
-            this.sparkler.emitLiveSpark(1.0 - lm[8].x, lm[8].y);
-            const now = performance.now();
-            if (!this.sparkler.isPlaying() && now - this.lastWishTriggerAt > 2500) {
-              this.lastWishTriggerAt = now;
-              if (this.focusedPhotoIdx >= 0) this.unfocusPhoto();
-              this.playWish();
             }
           } else {
             labelEl.textContent = '✋ 移动手掌 · 旋转视角';
@@ -4933,22 +4126,6 @@
         } else {
           this.renderer.render(this.scene, this.camera);
         }
-
-        // Render Sparkler Calligraphy Overlay
-        if (this.sparkler) {
-          this.sparkler.update(dt, t);
-        }
-      }
-
-      playWish(customText) {
-        const txt = (customText !== undefined ? customText : this.settings.wishText || DEFAULT_SETTINGS.wishText).trim();
-        if (!txt) {
-          showToast('请先写下祝福词');
-          return;
-        }
-        this.closeAllPanels();
-        if (this.focusedPhotoIdx >= 0) this.unfocusPhoto();
-        this.sparkler.play(txt, this.settings.wishFont || 'script');
       }
 
       onResize() {
@@ -4993,13 +4170,9 @@
         document.getElementById('range-snow').value = s.snowSpeed;
         document.getElementById('val-snow-speed').textContent = Number(s.snowSpeed).toFixed(1) + 'x';
         document.getElementById('select-melody').value = String(s.melodyIndex || 0);
-        document.getElementById('input-wish-text').value = s.wishText || DEFAULT_SETTINGS.wishText;
 
         document.querySelectorAll('#aurora-swatches .swatch-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.theme === s.auroraTheme);
-        });
-        document.querySelectorAll('#wish-font-chips .chip-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.font === (s.wishFont || 'script'));
         });
       }
 
@@ -5037,38 +4210,9 @@
         }
 
         // Right Dock buttons
-        document.getElementById('btn-open-wish').addEventListener('click', () => this.openPanel('drawer-wish'));
         document.getElementById('btn-open-settings').addEventListener('click', () => this.openPanel('drawer-settings'));
         document.getElementById('btn-open-album').addEventListener('click', () => this.openPanel('drawer-album'));
         document.getElementById('btn-toggle-gesture').addEventListener('click', () => this.toggleGestureControl());
-
-        // Wish Drawer Controls
-        const wishInput = document.getElementById('input-wish-text');
-        wishInput.addEventListener('input', (e) => {
-          this.settings.wishText = e.target.value;
-          saveSettings(this.settings);
-        });
-        document.querySelectorAll('#wish-presets .chip-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const val = btn.dataset.wish || '';
-            wishInput.value = val;
-            this.settings.wishText = val;
-            saveSettings(this.settings);
-          });
-        });
-        document.querySelectorAll('#wish-font-chips .chip-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const f = btn.dataset.font || 'kai';
-            this.settings.wishFont = f;
-            saveSettings(this.settings);
-            document.querySelectorAll('#wish-font-chips .chip-btn').forEach(b => b.classList.toggle('active', b === btn));
-          });
-        });
-        document.getElementById('btn-play-wish').addEventListener('click', () => this.playWish(wishInput.value));
-        document.getElementById('btn-stop-wish').addEventListener('click', () => {
-          this.sparkler.stop();
-          showToast('已停止播放');
-        });
 
         // Bottom buttons
         document.getElementById('btn-open-guide').addEventListener('click', () => this.openPanel('modal-guide'));
